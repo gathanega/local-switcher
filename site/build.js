@@ -72,7 +72,7 @@ const jsonld = JSON.stringify([
     description: 'Free, open-source desktop app that saves several Claude Code accounts, switches between them with one click, and shows each account\'s session and weekly usage.',
     applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', url: SITE,
     downloadUrl: `${REPO}/releases/latest`, codeRepository: REPO,
-    image: `${SITE}assets/og.png`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    image: `${SITE}assets/logo.svg`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',

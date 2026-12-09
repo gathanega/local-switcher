@@ -11,7 +11,7 @@
     return `${Math.round(m / 1440)}d`;
   };
 
-  // kind: bad (red), warn (amber), best (coral outline), info (plain). Returns null when nothing is worth saying.
+  // kind: bad (red), warn (amber), best (turquoise outline), info (plain). Returns null when nothing is worth saying.
   // Priority: Expired, sign-in expiring, used up, almost out, Most left, Resets soon, Fresh, Session running, Pinned.
   // An active account only gets the urgent ones (bad, warn), next to its Active badge.
   function statusTag({ usage, error, active, best, managed, pinned, expiresAt, now = Date.now() } = {}) {

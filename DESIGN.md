@@ -1,4 +1,4 @@
-# Switcher design system
+# Local Switcher design system
 
 Local Switcher’s look follows the original Switcher workspace: a quiet account sidebar, spacious account cards, and clear usage meters. Its only visual change is the Local Switcher ocean-blue, turquoise, and white palette. Everything here is implemented in [`styles.css`](styles.css); this page explains it. If the two ever disagree, `styles.css` wins and this page should be fixed.
 
