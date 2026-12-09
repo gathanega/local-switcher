@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Local Switcher</title>
+  <desc id="desc">An ocean-blue tile with turquoise switching arrows around a white center.</desc>
+  <defs>
+    <linearGradient id="ocean" x1="24" y1="20" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0c4a6e"/>
+      <stop offset="1" stop-color="#075985"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="54" y1="58" x2="205" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="62" fill="url(#ocean)"/>
+  <path d="M58 103c10-28 36-46 66-46 20 0 38 7 52 20l18-18 9 43-43-9 18-18c-11-9-25-14-40-14-21 0-39 12-47 31l-33 11Z" fill="url(#aqua)"/>
+  <path d="M198 153c-10 28-36 46-66 46-20 0-38-7-52-20l-18 18-9-43 43 9-18 18c11 9 25 14 40 14 21 0 39-12 47-31l33-11Z" fill="#fff" opacity=".96"/>
+  <circle cx="128" cy="128" r="28" fill="#fff"/>
+  <circle cx="128" cy="128" r="12" fill="#14b8a6"/>
+</svg>

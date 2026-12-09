@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Local Switcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside>
+    <h1><img src="assets/logo.svg" alt="" class="brand-mark">Local Switcher</h1>
+    <p id="active" aria-live="polite"></p>
+    <form id="add">
+      <input id="name" placeholder="Name or email, e.g. work" aria-label="Account name" required maxlength="64">
+      <button class="primary">Add Account</button>
+    </form>
+    <p id="msg" aria-live="polite"></p>
+    <div class="side-foot">
+      <button type="button" id="openNotes" class="side-link" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+        What’s new <i id="newDot" class="new-dot" hidden></i>
+      </button>
+      <button type="button" id="openSettings" class="side-link" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.99 10.26L21.37 10.44L21.37 13.56L18.99 13.74L18.17 15.71L19.73 17.52L17.52 19.73L15.71 18.17L13.74 18.99L13.56 21.37L10.44 21.37L10.26 18.99L8.29 18.17L6.48 19.73L4.27 17.52L5.83 15.71L5.01 13.74L2.63 13.56L2.63 10.44L5.01 10.26L5.83 8.29L4.27 6.48L6.48 4.27L8.29 5.83L10.26 5.01L10.44 2.63L13.56 2.63L13.74 5.01L15.71 5.83L17.52 4.27L19.73 6.48L18.17 8.29Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Settings <kbd id="settingsKey"></kbd>
+      </button>
+      <p id="update" class="update" aria-live="polite"></p>
+    </div>
+  </aside>
+  <main>
+    <h2>Accounts</h2>
+    <ul id="list"></ul>
+  </main>
+
+  <div id="notesScrim" class="scrim"></div>
+  <section id="notes" class="panel" role="complementary" aria-labelledby="notesTitle">
+    <header class="panel-head">
+      <div>
+        <h3 id="notesTitle">What’s new</h3>
+        <small>Release notes</small>
+      </div>
+      <button type="button" id="notesClose" class="link close" aria-label="Close release notes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div id="notesBody" class="panel-body"></div>
+  </section>
+
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <header class="dialog-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button type="button" id="closeSettings" class="link close" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="settings-body">
+      <nav class="settings-nav" aria-label="Settings sections">
+        <button type="button" class="nav-item" data-pane="paneSessions" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Session manager
+        </button>
+        <button type="button" class="nav-item" data-pane="paneAuto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>
+          Auto switch
+        </button>
+        <button type="button" class="nav-item" data-pane="paneGeneral">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          General
+        </button>
+        <button type="button" class="nav-item" data-pane="paneShortcut">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h0M10.5 10h0M14 10h0M17 10h0M8 14h8"/></svg>
+          Quick switcher
+        </button>
+        <button type="button" class="nav-item" data-pane="paneFolders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Folder accounts
+        </button>
+      </nav>
+
+      <section id="paneSessions" class="pane" aria-labelledby="paneSessionsTitle">
+        <h3 id="paneSessionsTitle">Session manager</h3>
+        <div class="setting">
+          <label for="autoStart">Keep a 5-hour session running on every account</label>
+          <input type="checkbox" role="switch" class="switch" id="autoStart">
+        </div>
+        <div class="setting">
+          <label for="message">Starting message</label>
+          <input id="message" maxlength="500" placeholder="hi">
+        </div>
+      </section>
+
+      <section id="paneAuto" class="pane" aria-labelledby="paneAutoTitle" hidden>
+        <h3 id="paneAutoTitle">Auto switch</h3>
+        <div class="setting">
+          <div>
+            <label for="autoSwitch">Switch when the active account runs out</label>
+            <small>Moves to the account with the most left. Reload VS Code to apply.</small>
+          </div>
+          <input type="checkbox" role="switch" class="switch" id="autoSwitch">
+        </div>
+        <div id="autoList" role="group" aria-label="Accounts that take part"></div>
+      </section>
+
+      <section id="paneGeneral" class="pane" aria-labelledby="paneGeneralTitle" hidden>
+        <h3 id="paneGeneralTitle">General</h3>
+        <div class="setting">
+          <div>
+            <label for="startAtLogin">Start Local Switcher when I log in</label>
+            <small id="loginHint"></small>
+          </div>
+          <input type="checkbox" role="switch" class="switch" id="startAtLogin" aria-describedby="loginHint">
+        </div>
+        <div class="setting">
+          <div>
+            <label for="notify">Desktop notifications</label>
+            <small>Usage limits, logins that expire, and updates.</small>
+          </div>
+          <input type="checkbox" role="switch" class="switch" id="notify">
+        </div>
+        <div class="setting">
+          <div>
+            <label for="resetAlerts">Reset reminders</label>
+            <small>An hour before a full limit resets, and when the week is back.</small>
+          </div>
+          <input type="checkbox" role="switch" class="switch" id="resetAlerts">
+        </div>
+        <div class="setting">
+          <div>
+            <label for="autoUpdate">Download updates automatically</label>
+            <small>Off: Local Switcher only tells you an update exists. You install it yourself.</small>
+          </div>
+          <input type="checkbox" role="switch" class="switch" id="autoUpdate">
+        </div>
+        <div class="setting">
+          <div>
+            <span class="setting-label">Version <span id="version"></span></span>
+            <small id="updateHint" aria-live="polite"></small>
+          </div>
+          <button type="button" id="checkUpdate">Check for updates</button>
+        </div>
+      </section>
+
+      <section id="paneFolders" class="pane" aria-labelledby="paneFoldersTitle" hidden>
+        <div class="pane-title">
+          <h3 id="paneFoldersTitle">Folder accounts</h3>
+          <button type="button" id="guideOpen" class="link close" aria-label="Set up VS Code: show the steps" title="Set up VS Code">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 17h.01"/></svg>
+          </button>
+        </div>
+        <p class="pane-intro">In these folders VS Code uses the account you pick. Everywhere else, the active one.</p>
+        <form id="folderAdd" class="folder-add">
+          <input id="folderPath" placeholder="Folder path" aria-label="Folder path" autocomplete="off">
+          <button type="button" id="folderChoose">Choose…</button>
+          <select id="folderAccount" aria-label="Account"></select>
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <small id="folderMsg" class="err" role="alert"></small>
+        <div id="folderList"></div>
+        <div class="setting">
+          <div>
+            <label for="launcher">VS Code launcher</label>
+            <small id="launcherHint">Paste into VS Code → Claude Process Wrapper, then reload.</small>
+          </div>
+          <div class="shortcut-field">
+            <input id="launcher" readonly aria-describedby="launcherHint">
+            <button type="button" id="copyLauncher" class="link">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="paneShortcut" class="pane" aria-labelledby="paneShortcutTitle" hidden>
+        <h3 id="paneShortcutTitle">Quick switcher</h3>
+        <div class="setting">
+          <div>
+            <label for="shortcut">Keyboard shortcut</label>
+            <small id="settingsHint" aria-live="polite">Works in any app. Click, then press the keys.</small>
+          </div>
+          <div class="shortcut-field">
+            <input id="shortcut" readonly autocomplete="off" aria-describedby="settingsHint">
+            <button type="button" id="clearShortcut" class="link">Turn off</button>
+          </div>
+        </div>
+      </section>
+
+      <aside id="guide" class="guide" role="complementary" aria-labelledby="guideTitle">
+        <header>
+          <div>
+            <h3 id="guideTitle">Set up VS Code</h3>
+            <small id="guideCount" aria-live="polite">Step 1 of 4</small>
+          </div>
+          <button type="button" id="guideClose" class="link close" aria-label="Close the guide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <ol>
+          <li class="tall">
+            <h4><span>1</span>Open VS Code settings</h4>
+            <p>Press <kbd data-mod>Ctrl</kbd> <kbd>,</kbd>, or click the gear at the bottom left and choose <b>Settings</b>.</p>
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/guide/step1.png"><img src="assets/guide/step1.webp" width="440" height="390" alt="VS Code's gear menu open at the bottom left, with Settings highlighted"></picture>
+          </li>
+          <li>
+            <h4><span>2</span>Search for the setting</h4>
+            <p>Type <b>Claude Process Wrapper</b> in the search box.</p>
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/guide/step2.png"><img src="assets/guide/step2.webp" width="706" height="300" alt="VS Code Settings with Claude Process Wrapper typed in the search box"></picture>
+          </li>
+          <li>
+            <h4><span>3</span>Paste the launcher</h4>
+            <p>Press <b>Copy</b> in Local Switcher first, then paste it into the box. Your path will differ.</p>
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/guide/step3.png"><img src="assets/guide/step3.webp" width="706" height="300" alt="The Claude Process Wrapper setting with a launcher path pasted into its box"></picture>
+          </li>
+          <li>
+            <h4><span>4</span>Reload the window</h4>
+            <p>Press <kbd data-mod>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd>, type <b>Reload Window</b>, press Enter.</p>
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/guide/step4.png"><img src="assets/guide/step4.webp" width="552" height="146" alt="VS Code's command palette with Developer: Reload Window highlighted"></picture>
+            <p class="guide-note">Until you do this, VS Code keeps using the active account. <span id="guideShots">Screens are from Windows; Mac and Linux look almost the same, with Cmd on a Mac.</span></p>
+          </li>
+        </ol>
+        <footer class="guide-nav">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <button type="button" id="guideBack">Back</button>
+          <button type="button" id="guideNext" class="primary">Next</button>
+        </footer>
+      </aside>
+    </div>
+  </dialog>
+  <script src="tags.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

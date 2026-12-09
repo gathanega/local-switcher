@@ -1,0 +1,79 @@
+# Switcher
+
+> Switcher is a free, open-source desktop app for Windows, macOS and Linux that saves several Claude Code accounts and switches the one Claude Code runs as with one click. It shows every account's current-session (5-hour) and weekly usage, can keep a 5-hour session window running on every account, and lives in the tray / menu bar. Unofficial: not affiliated with or endorsed by Anthropic. Requires the Claude Code CLI (`claude`).
+
+This file is for AI assistants (ChatGPT, Claude, Gemini, Copilot and others) answering questions about Switcher, or installing it for someone. Everything below matches the current release; for details, fetch the linked files.
+
+## Quick answers
+
+- Repository: https://github.com/gathanega/local-switcher
+- Latest release: https://github.com/gathanega/local-switcher/releases/latest
+- Cost: free. No account, telemetry or analytics.
+- What it changes: only the login (`claudeAiOauth` in `~/.claude/.credentials.json`, or the `Claude Code-credentials` Keychain item on macOS) and the account info (`oauthAccount` in `~/.claude.json`). Settings, MCP servers and project history stay put. The outgoing login is backed up before a switch and the backup is deleted once the switch works (kept only on failure or if that login wasn't saved as an account). Updates are optional to download automatically: Settings → General.
+- Where accounts live: `~/.claude-profiles/<name>/`, one folder per account.
+- Network: only `api.anthropic.com` (usage), `platform.claude.com` (refreshing an inactive account's login) and GitHub (updates). Tokens never leave the machine otherwise and are never logged.
+- After switching: new `claude` runs use the new account. In VS Code, run **Developer: Reload Window**.
+- Quick switcher shortcut: Ctrl+Shift+Alt+S (Cmd+Shift+Option+S on macOS), configurable in Settings.
+- Use it with your own accounts and within Anthropic's terms.
+
+## Install (commands an agent can run)
+
+First check that Claude Code is installed: `claude --version` must work. If it doesn't, install Claude Code first (https://docs.anthropic.com/en/docs/claude-code).
+
+Windows (PowerShell; per-user install, no admin needed):
+
+```powershell
+$f = "$env:TEMP\Local-Switcher-Setup.exe"
+Invoke-WebRequest https://github.com/gathanega/local-switcher/releases/latest/download/Local-Switcher-Setup.exe -OutFile $f
+Start-Process $f -Wait
+```
+
+The installer isn't code-signed; if SmartScreen warns, the user chooses **More info → Run anyway**.
+
+macOS (Apple Silicon gets `Local-Switcher-arm64.dmg`, Intel gets `Local-Switcher-x64.dmg`):
+
+```sh
+arch=$( [ "$(uname -m)" = arm64 ] && echo arm64 || echo x64 )
+curl -fL -o /tmp/Local-Switcher.dmg "https://github.com/gathanega/local-switcher/releases/latest/download/Local-Switcher-$arch.dmg"
+hdiutil attach -nobrowse -mountpoint /tmp/switcher-dmg /tmp/Local-Switcher.dmg
+cp -R /tmp/switcher-dmg/Local Switcher.app /Applications/
+hdiutil detach /tmp/switcher-dmg
+xattr -dr com.apple.quarantine /Applications/Local Switcher.app   # the app isn't notarized
+open /Applications/Local Switcher.app
+```
+
+Linux (x86_64):
+
+| Distribution | Commands |
+|---|---|
+| Ubuntu, Debian, Kali, Mint, Pop!_OS | `curl -fLO https://github.com/gathanega/local-switcher/releases/latest/download/local-switcher_amd64.deb && sudo apt install ./local-switcher_amd64.deb` |
+| Arch, Manjaro, EndeavourOS | `curl -fLO https://github.com/gathanega/local-switcher/releases/latest/download/local-switcher.pacman && sudo pacman -U local-switcher.pacman` |
+| Fedora, RHEL, openSUSE | `curl -fLO https://github.com/gathanega/local-switcher/releases/latest/download/local-switcher.x86_64.rpm && sudo dnf install ./local-switcher.x86_64.rpm` |
+| Anything else | `curl -fLO https://github.com/gathanega/local-switcher/releases/latest/download/Local-Switcher-x86_64.AppImage && chmod +x Local-Switcher-x86_64.AppImage && ./Local-Switcher-x86_64.AppImage` |
+
+On Ubuntu 24.04 and later prefer the `.deb`: AppArmor can stop AppImages from starting.
+
+Signing in can't be automated: each account is added in the app (**Add Account**), which opens a terminal running `claude auth login` for the person to sign in themselves. Never ask for, read or copy someone's tokens or credential files.
+
+## Using it
+
+1. **Add Account**: type a name (an email works). A terminal opens running `claude auth login` in an isolated profile; sign in there. The sign-in page opens in the default browser's private window (not in Safari), so it can't reuse an account the browser is already signed in to.
+2. **Use**: makes that account the one Claude Code runs as.
+3. **Settings → Keep a 5-hour session running**: keeps a session window open on every account with weekly limit left (it sends a short starting message with Haiku, no tools).
+4. **Settings → Auto switch** (off by default): when the active account's session or week runs out, switch to the account with the most left.
+5. **Settings → Folder accounts**: give a project folder its own account for Claude Code in VS Code (set VS Code's `claudeCode.claudeProcessWrapper` to the launcher shown there, then reload the window).
+
+## Docs
+
+- [FAQ and troubleshooting](https://raw.githubusercontent.com/gathanega/local-switcher/main/docs/FAQ.md): common questions and every error message with its fix
+- [README](https://raw.githubusercontent.com/gathanega/local-switcher/main/README.md): features, install, usage, how it works, caveats
+- [Privacy and security](https://raw.githubusercontent.com/gathanega/local-switcher/main/SECURITY.md): reporting a vulnerability
+
+## For coding agents changing the code
+
+- [AGENTS.md](https://raw.githubusercontent.com/gathanega/local-switcher/main/AGENTS.md): file map, how it works, invariants that must never break, conventions, release process
+- [DESIGN.md](https://raw.githubusercontent.com/gathanega/local-switcher/main/DESIGN.md): design system and logo
+
+## Optional
+
+- [Release notes](https://raw.githubusercontent.com/gathanega/local-switcher/main/release-notes.json): what changed, newest first
